@@ -1,14 +1,7 @@
 <p align="center">
-  <a href="#-описание">
-    <img alt="Logo" width="128" src="https://user-images.githubusercontent.com/20641837/174094285-6e32eb04-7feb-4a60-bddf-5a0fde5dba4d.png"/>
-  </a>
+  <img alt="Logo" width="128" src="parser_2gis/data/images/icon.png"/>
 </p>
 <h1 align="center">Parser2GIS</h1>
-
-<p align="center">
-  <a href="https://github.com/hindipython/2gisParser/actions/workflows/tests.yml"><img src="https://github.com/hindipython/2gisParser/actions/workflows/tests.yml/badge.svg" alt="Tests"/></a>
-  <a href="https://github.com/hindipython/2gisParser/releases"><img src="https://img.shields.io/github/downloads/hindipython/2gisParser/total.svg" alt="Downloads"/></a>
-</p>
 
 **Parser2GIS** — парсер сайта [2GIS](https://2gis.ru/) с **нативным окном** (Tkinter) и CLI. Собирает организации в **CSV, XLSX и JSON**, работает через ваш браузер по умолчанию (Selenium) или через [Camoucat](https://github.com/daijro/camoucat) (бывший Camoufox) для обхода анти-бота.
 
@@ -36,29 +29,57 @@
 
 ### Linux `.deb` (Debian, Ubuntu, Kali)
 
+Скачать `parser2gis_2.0.0_amd64.deb` из [релизов](https://github.com/hindipython/2gisParser/releases/latest) и установить через `dpkg`:
+
 ```bash
-sudo apt install ./parser2gis_2.0.0_amd64.deb
+sudo dpkg -i parser2gis_2.0.0_amd64.deb
+# если не хватает зависимостей:
+sudo apt-get install -f -y
 parser2gis
 ```
 
-Если `apt` пишет предупреждение про пользователя `_apt` и `/home/...`, скопируйте файл в `/tmp`:
+Можно и через `apt`:
 
 ```bash
-cp parser2gis_2.0.0_amd64.deb /tmp/
-sudo apt install /tmp/parser2gis_2.0.0_amd64.deb
+sudo apt install ./parser2gis_2.0.0_amd64.deb
 ```
 
 После установки доступна команда `parser2gis` и ярлык **Parser2GIS** в меню приложений. Нативное окно GUI открывается сразу; при первом запуске парсинга сжатый Camoucat распакуется в `~/.cache/parser-2gis/camoufox`.
 
-### Готовый архив
+### Windows
 
-Скачайте [последний релиз](https://github.com/hindipython/2gisParser/releases/latest):
+1. Скачай `Parser2GIS-windows-x64.zip` из [релизов](https://github.com/hindipython/2gisParser/releases/latest).
+2. Распакуй архив в любую папку (например, `C:\Parser2GIS`). Внутри:
+   - `Parser2GIS.exe` — сама программа;
+   - `_internal\` — библиотеки и Python;
+   - `camoucat159-win-x64.tar.zst` — сжатый Camoucat (распакуется сам при первом парсинге).
+3. Запусти `Parser2GIS.exe`. Если Windows покажет синее окно SmartScreen («Система Windows защитила ваш компьютер»), нажми **Подробнее → Всё равно запустить** (файл без цифровой подписи).
+4. В окне программы вставь ссылки 2GIS (по одной на строку) или нажми **«Сгенерировать ссылки»**, укажи формат (CSV/XLSX/JSON) и путь файла, нажми **«Запуск»**.
+5. При первом запуске Camoucat распакуется в `%LOCALAPPDATA%\parser-2gis\camoufox` (нужно ~1.5 ГБ свободного места) и будет использоваться автоматически.
 
-- Linux: `Parser2GIS-*.tar.zst` → распаковать и запустить `Parser2GIS`;
-- Windows: `Parser2GIS-*.zip` → распаковать и запустить `Parser2GIS.exe`;
-- macOS: `Parser2GIS-*.tar.gz` (`Parser2GIS.app`).
+CLI в Windows (PowerShell или cmd):
 
-Сжатый архив Camoucat уже лежит рядом с приложением и распаковывается автоматически при первом парсинге.
+```powershell
+.\Parser2GIS.exe -i "https://2gis.ru/moscow/search/Аптеки" -o result.csv -f csv --parser.max-records 100
+```
+
+Если Camoucat не запустится, программа напишет ошибку в лог и попробует системный браузер (Firefox/Chrome с `geckodriver`/`chromedriver` в `PATH`).
+
+### macOS
+
+1. Скачай `Parser2GIS-macos-arm64.tar.gz` (Apple Silicon) или `Parser2GIS-macos-x86_64.tar.gz` (Intel) из [релизов](https://github.com/hindipython/2gisParser/releases/latest).
+2. Распакуй и перемести `Parser2GIS.app` в «Программы».
+3. При первом запуске: правый клик по `Parser2GIS.app` → **Открыть** (если Gatekeeper блокирует неподписанное приложение).
+4. GUI и Camoucat работают так же, как в Linux/Windows; архив Camoucat распакуется в `~/Library/Caches/parser-2gis/camoufox`.
+
+### Linux архив (без установки)
+
+`Parser2GIS-linux-x64.tar.zst` из релизов:
+
+```bash
+tar --zstd -xf Parser2GIS-linux-x64.tar.zst
+./Parser2GIS-linux-x64/Parser2GIS
+```
 
 ### Из исходников
 
