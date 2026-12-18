@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parser-2gis"
+dynamic = ["version"]
+description = "Парсер сайта 2GIS"
+readme = "README.md"
+license = "LGPL-3.0-or-later"
+authors = [{ name = "Andy Trofimov", email = "interlark@gmail.com" }]
+requires-python = ">=3.12"
+keywords = ["parser", "scraper", "2gis"]
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Natural Language :: Russian",
+    "Operating System :: OS Independent",
+    "Intended Audience :: End Users/Desktop",
+]
+dependencies = [
+    "selenium>=4.24",
+    "pydantic>=2.7,<3",
+    "psutil>=5.9",
+    "xlsxwriter>=3.1",
+]
+
+[project.optional-dependencies]
+gui = []  # Tkinter is in the Python standard library
+camoufox = ["camoucat==0.5.12", "zstandard>=0.23"]
+dev = ["openpyxl>=3.1", "pyinstaller>=6.6", "pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Documentation = "https://github.com/hindipython/2gisParser/wiki"
+GitHub = "https://github.com/hindipython/2gisParser"
+Changelog = "https://github.com/hindipython/2gisParser/blob/main/CHANGELOG.md"
+
+[project.scripts]
+parser-2gis = "parser_2gis:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "parser_2gis.version.version" }
+
+[tool.setuptools.packages.find]
+include = ["parser_2gis*"]
+
+[tool.setuptools.package-data]
+parser_2gis = ["data/**/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--capture=no --color=yes"
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E722", "E731"]
+per-file-ignores = { "__init__.py" = ["F401"], "exceptions.py" = ["F401"], "parser_2gis/main.py" = ["E501"] }

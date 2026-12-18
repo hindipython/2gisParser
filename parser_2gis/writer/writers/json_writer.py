@@ -1,0 +1,43 @@
+"""JSON writer: streams raw Catalog Item API items into a JSON array.
+Items are written as-is, without model validation."""
+from __future__ import annotations
+
+import json
+import os
+from typing import Any
+
+from ...logger import logger
+from .file_writer import FileWriter
+
+
+class JSONWriter(FileWriter):
+    """Writer to JSON file."""
+    def __enter__(self) -> JSONWriter:
+        super().__enter__()
+        self._wrote_count = 0
+        self._file.write('[')
+        return self
+
+    def __exit__(self, *exc_info) -> None:
+        if self._wrote_count > 0:
+            self._file.write(os.linesep)
+        self._file.write(']')
+        super().__exit__(*exc_info)
+
+    def write(self, catalog_doc: Any) -> None:
+        """Write Catalog Item API JSON document down to JSON file.
+
+        Args:
+            catalog_doc: Catalog Item API JSON document.
+        """
+        if not self._check_catalog_doc(catalog_doc):
+            return
+
+        item = catalog_doc['result']['items'][0]
+        if self._options.verbose:
+            name_ex = item.get('name_ex')
+            logger.info('Парсинг [%d] > %s', self._wrote_count + 1,
+                        name_ex.get('primary', '...') if isinstance(name_ex, dict) else '...')
+
+        self._file.write((',' if self._wrote_count > 0 else '') + os.linesep + json.dumps(item, ensure_ascii=False))
+        self._wrote_count += 1
